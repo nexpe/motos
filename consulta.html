@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulta</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+.welcome-text {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.owner-card {
+  background: linear-gradient(135deg, var(--secondary) 0%, #16213E 100%);
+  color: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.owner-card h3 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.owner-card .owner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.owner-field strong {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 2px;
+}
+
+.owner-field span {
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+}
+
+.no-results {
+  text-align: center;
+  padding: 32px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="logo-icon">🏍️</span>
+  <h1>Los Mauris Taller & <span>Servicio</span></h1>
+  <span class="header-badge">Consulta</span>
+</header>
+
+<main>
+
+  <div class="page-title-bar">
+    <button class="btn btn-back" id="btnVolver">← Volver</button>
+    <h2>Consulta de <span>Moto</span></h2>
+  </div>
+
+  <p class="welcome-text">Ingresa el número de placa de tu moto para ver el historial completo de mantenimientos registrados.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔍</div>
+      <h3>Buscar por Placa</h3>
+    </div>
+    <div class="search-bar">
+      <input id="placaInput" placeholder="Ej: ABC-123" style="text-transform:uppercase; font-size:18px; font-weight:600; letter-spacing:2px">
+      <button class="btn btn-primary" id="btnBuscar">Buscar</button>
+    </div>
+  </div>
+
+  <div id="resultado"></div>
+
+</main>
+
+<footer class="site-footer">
+  &copy; 2026 <span>Cesar Ancho Dev</span> · Todos los derechos reservados
+</footer>
+
+<script type="module">
+import { db } from "./firebase.js";
+import {
+  collection, query, where, getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+async function buscarPlaca() {
+  const placa = document.getElementById("placaInput").value.trim().toUpperCase();
+  const resultado = document.getElementById("resultado");
+  resultado.innerHTML = "";
+
+  if (!placa) { alert("Ingrese una placa"); return; }
+
+  resultado.innerHTML = `<div class="card"><p style="color:var(--text-muted)">⏳ Buscando...</p></div>`;
+
+  // Buscar cliente
+  const qCliente = query(collection(db, "clientes"), where("placa", "==", placa));
+  const snapCliente = await getDocs(qCliente);
+
+  if (snapCliente.empty) {
+    resultado.innerHTML = `
+      <div class="card">
+        <div class="no-results">
+          <p style="font-size:40px;margin-bottom:8px">🔍</p>
+          <p>No se encontró ningún cliente con la placa <strong>${placa}</strong></p>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const cliente = snapCliente.docs[0].data();
+
+  resultado.innerHTML = `
+    <div class="owner-card">
+      <h3>🧑 Propietario</h3>
+      <div class="owner-grid">
+        <div class="owner-field"><strong>Nombre</strong><span>${cliente.nombres}</span></div>
+        <div class="owner-field"><strong>Placa</strong><span class="placa-badge" style="font-size:15px">${placa}</span></div>
+      </div>
+    </div>
+    <p class="section-label" style="margin-top:20px">🔧 Historial de Mantenimientos</p>
+    <div id="historialMantenimientos"></div>
+  `;
+
+  // Buscar mantenimientos
+  const qMant = query(collection(db, "mantenimientos"), where("placa", "==", placa));
+  const snapMant = await getDocs(qMant);
+  const cont = document.getElementById("historialMantenimientos");
+
+  if (snapMant.empty) {
+    cont.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔧</div>
+        <p>No hay mantenimientos registrados para esta moto.</p>
+      </div>
+    `;
+    return;
+  }
+
+  // Sort by fecha desc
+  const mantenimientos = [];
+  snapMant.forEach(d => mantenimientos.push(d.data()));
+  mantenimientos.sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+
+  let html = "";
+  mantenimientos.forEach(m => {
+    html += `
+      <div class="hist-card">
+        <div class="hist-card-top">
+          <span class="hist-card-date">📅 ${m.fecha || "—"}</span>
+          <span class="hist-card-km">🛣️ ${m.km || "—"} km</span>
+        </div>
+        <div class="hist-card-rows">
+          <div class="hist-card-field">
+            <strong>Mecánico</strong>
+            <span>${m.mecanico || "—"}</span>
+          </div>
+          <div class="hist-card-field">
+            <strong>Trabajo realizado</strong>
+            <span>${m.trabajo || "—"}</span>
+          </div>
+          ${m.observaciones ? `
+          <div class="hist-card-field">
+            <strong>Observaciones</strong>
+            <span>${m.observaciones}</span>
+          </div>` : ""}
+        </div>
+      </div>
+    `;
+  });
+
+  cont.innerHTML = html;
+}
+
+document.getElementById("btnVolver").onclick = () => window.location.href = "index.html";
+document.getElementById("btnBuscar").onclick = buscarPlaca;
+document.getElementById("placaInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") buscarPlaca();
+});
+</script>
+
+</body>
+</html>

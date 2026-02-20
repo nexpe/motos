@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Mauris Taller & Servicio</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* INDEX-SPECIFIC */
+body {
+  background: var(--secondary);
+  overflow-x: hidden;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background decoration */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(255,107,0,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: -60px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255,107,0,0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Logo Area */
+.logo-area {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeDown 0.6s ease both;
+}
+
+.logo-icon-big {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 12px;
+  animation: rotatePulse 3s ease-in-out infinite;
+}
+
+@keyframes rotatePulse {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  50% { transform: rotate(3deg) scale(1.05); }
+}
+
+.logo-area h1 {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.logo-area h1 span {
+  color: var(--primary);
+}
+
+.logo-area p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 6px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Selection label */
+.select-label {
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+/* Role Cards */
+.role-cards {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 500px;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+
+.role-card {
+  flex: 1;
+  min-width: 180px;
+  max-width: 220px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  backdrop-filter: blur(8px);
+}
+
+.role-card:hover {
+  background: rgba(255,107,0,0.15);
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(255,107,0,0.25);
+}
+
+.role-card .role-icon {
+  font-size: 42px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.role-card h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.role-card p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+}
+
+/* Login Panel */
+#loginMecanico {
+  display: none;
+  width: 100%;
+  max-width: 360px;
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  margin-top: 20px;
+  backdrop-filter: blur(10px);
+  animation: fadeUp 0.3s ease both;
+}
+
+#loginMecanico h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#loginMecanico input {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.15);
+  color: white;
+  margin-bottom: 10px;
+}
+
+#loginMecanico input::placeholder {
+  color: rgba(255,255,255,0.35);
+}
+
+#loginMecanico input:focus {
+  border-color: var(--primary);
+  background: rgba(255,255,255,0.12);
+}
+
+#loginMecanico .btn-primary {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 12px;
+  font-size: 15px;
+}
+
+#mensajeLogin {
+  font-size: 13px;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 500;
+  min-height: 18px;
+  color: #F87171;
+}
+
+.cancel-login {
+  width: 100%;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.cancel-login:hover { color: rgba(255,255,255,0.7); }
+
+/* Footer */
+.site-footer {
+  background: rgba(0,0,0,0.25);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Animations */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 400px) {
+  .role-cards { flex-direction: column; align-items: center; }
+  .role-card { max-width: 100%; min-width: 0; width: 100%; }
+  .logo-area h1 { font-size: 30px; }
+  .logo-icon-big { font-size: 52px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+
+  <div class="logo-area">
+    <span class="logo-icon-big">🏍️</span>
+    <h1>Los Mauris Taller &<br><span>Servicio</span></h1>
+    <p>Sistema de Gestión de Taller</p>
+  </div>
+
+  <p class="select-label">¿Cómo desea ingresar?</p>
+
+  <div class="role-cards">
+    <div class="role-card" id="btnCliente">
+      <span class="role-icon">🔍</span>
+      <h3>Cliente</h3>
+      <p>Consulta tu historial</p>
+    </div>
+    <div class="role-card" id="btnMecanico">
+      <span class="role-icon">🔧</span>
+      <h3>Mecánico</h3>
+      <p>Acceso al sistema</p>
+    </div>
+  </div>
+
+  <!-- Login de mecánico -->
+  <div id="loginMecanico">
+    <h3>🔐 Login Mecánico</h3>
+    <input type="email" id="email" placeholder="Correo electrónico">
+    <input type="password" id="password" placeholder="Contraseña">
+    <button class="btn btn-primary" id="btnLogin">Ingresar al sistema</button>
+    <p id="mensajeLogin"></p>
+    <p class="cancel-login" id="cancelLogin">← Cancelar</p>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  &copy; 2026 <span>Cesar Ancho Dev</span> · Todos los derechos reservados
+</footer>
+
+<script type="module">
+import { auth } from "./firebase.js";
+import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const btnCliente = document.getElementById("btnCliente");
+const btnMecanico = document.getElementById("btnMecanico");
+const loginDiv = document.getElementById("loginMecanico");
+const btnLogin = document.getElementById("btnLogin");
+const mensajeLogin = document.getElementById("mensajeLogin");
+const cancelLogin = document.getElementById("cancelLogin");
+
+btnCliente.onclick = () => window.location.href = "consulta.html";
+
+btnMecanico.onclick = () => {
+  loginDiv.style.display = "block";
+  loginDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
+cancelLogin.onclick = () => {
+  loginDiv.style.display = "none";
+  mensajeLogin.textContent = "";
+};
+
+btnLogin.onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if (!email || !password) {
+    mensajeLogin.textContent = "⚠️ Complete todos los campos";
+    return;
+  }
+
+  btnLogin.textContent = "Verificando...";
+  btnLogin.disabled = true;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    window.location.href = "Clientes.html";
+  } catch (error) {
+    mensajeLogin.textContent = "❌ Usuario o contraseña incorrectos";
+    document.getElementById("email").style.borderColor = "#F87171";
+    document.getElementById("password").style.borderColor = "#F87171";
+    setTimeout(() => {
+      document.getElementById("email").style.borderColor = "";
+      document.getElementById("password").style.borderColor = "";
+    }, 2500);
+    btnLogin.textContent = "Ingresar al sistema";
+    btnLogin.disabled = false;
+  }
+};
+</script>
+
+</body>
+</html>

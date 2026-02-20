@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clientes</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="firebase.js"></script>
+<script type="module" src="clientes.js"></script>
+<style>
+/* Formulario grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+
+.form-grid .form-group:last-child,
+.form-grid .form-group.full {
+  grid-column: 1 / -1;
+}
+
+.placa-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.placa-row input { flex: 1; }
+
+/* Table action column */
+td .btn { padding: 5px 10px; font-size: 12px; }
+
+/* Mensaje container */
+#mensaje { margin-bottom: 8px; }
+
+@media (max-width: 500px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="logo-icon">🏍️</span>
+  <h1>Los Mauris Taller & <span>Servicio</span></h1>
+  <span class="header-badge">Clientes</span>
+</header>
+
+<main>
+
+  <div class="page-title-bar">
+    <button class="btn btn-back" id="btnVolver">← Volver</button>
+    <h2>Gestión de <span>Clientes</span></h2>
+  </div>
+
+  <!-- Buscar + botón listado -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔍</div>
+      <h3>Buscar Cliente</h3>
+    </div>
+    <div class="search-bar">
+      <input id="dniBuscar" placeholder="Ingrese DNI..." inputmode="numeric">
+      <button class="btn btn-primary" onclick="buscarCliente()">Buscar</button>
+    </div>
+    <div id="mensaje"></div>
+    <button class="btn btn-ghost btn-sm" onclick="listarClientes()">📋 Ver todos los clientes</button>
+  </div>
+
+  <!-- Reporte / listado -->
+  <div id="reporteClientes"></div>
+
+  <!-- FORMULARIO CRUD -->
+  <div id="formulario" class="card hidden">
+    <div class="card-header">
+      <div class="card-icon">👤</div>
+      <h3>Datos del Cliente</h3>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>DNI *</label>
+        <input id="dni" placeholder="Ej: 12345678" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label>Celular</label>
+        <input id="celular" placeholder="Ej: 987654321" inputmode="tel">
+      </div>
+      <div class="form-group full">
+        <label>Nombres *</label>
+        <input id="nombres" placeholder="Nombre completo">
+      </div>
+      <div class="form-group">
+        <label>Distrito</label>
+        <input id="distrito" placeholder="Ej: Miraflores">
+      </div>
+      <div class="form-group">
+        <label>Placa *</label>
+        <div class="placa-row">
+          <input id="placa" placeholder="Ej: ABC-123" style="text-transform:uppercase">
+          <button class="btn btn-secondary btn-sm" id="btnIrMoto">🏍️ Moto</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="btn-group">
+      <button class="btn btn-success" onclick="guardarCliente()">💾 Guardar</button>
+      <button class="btn btn-info" onclick="actualizarCliente()">✏️ Actualizar</button>
+      <button class="btn btn-danger" onclick="eliminarCliente()">🗑️ Eliminar</button>
+      <button class="btn btn-ghost" onclick="cancelarOperacion()">✕ Cancelar</button>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  &copy; 2026 <span>Cesar Ancho Dev</span> · Todos los derechos reservados
+</footer>
+
+<script>
+document.getElementById("btnVolver").onclick = () => window.location.href = "index.html";
+</script>
+
+</body>
+</html>

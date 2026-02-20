@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantenimientos</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+
+.form-grid-2 .form-group.full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 480px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="logo-icon">🏍️</span>
+  <h1>Los Mauris Taller & <span>Servicio</span></h1>
+  <span class="header-badge">Mantenimientos</span>
+</header>
+
+<main>
+
+  <div class="page-title-bar">
+    <button class="btn btn-back" id="btnVolver">← Motos</button>
+    <h2>Registro de <span>Mantenimientos</span></h2>
+  </div>
+
+  <!-- Buscar placa -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔍</div>
+      <h3>Buscar Moto</h3>
+    </div>
+    <div class="search-bar">
+      <input id="placaBuscar" placeholder="Ingrese número de placa..." style="text-transform:uppercase">
+      <button class="btn btn-primary" id="btnBuscar">Buscar</button>
+    </div>
+    <p id="mensaje"></p>
+  </div>
+
+  <!-- Info dueño -->
+  <div id="duenioInfo" class="info-block hidden"></div>
+
+  <!-- Formulario mantenimiento -->
+  <div id="formMant" class="card hidden">
+    <div class="card-header">
+      <div class="card-icon">🔧</div>
+      <h3>Datos del Mantenimiento</h3>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label>Placa</label>
+        <input id="placa" readonly>
+      </div>
+      <div class="form-group">
+        <label>Fecha</label>
+        <input type="date" id="fecha">
+      </div>
+      <div class="form-group">
+        <label>Km Actual</label>
+        <input id="km" placeholder="Ej: 15000" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label>Mecánico</label>
+        <input id="mecanico" placeholder="Nombre del mecánico">
+      </div>
+      <div class="form-group full">
+        <label>Trabajo Realizado</label>
+        <textarea id="trabajo" placeholder="Describa el trabajo realizado..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Observaciones</label>
+        <textarea id="observaciones" placeholder="Observaciones adicionales..."></textarea>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="btn-group">
+      <button class="btn btn-success" id="btnGuardar" onclick="guardarMant()">💾 Guardar</button>
+      <button class="btn btn-danger" id="btnCancelar" onclick="cancelarMant()">✕ Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Historial -->
+  <div id="historialSection" class="hidden">
+    <p class="section-label">📋 Historial de Mantenimientos</p>
+    <div id="historial"></div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  &copy; 2026 <span>Cesar Ancho Dev</span> · Todos los derechos reservados
+</footer>
+
+<script type="module" src="firebase.js"></script>
+<script type="module" src="mantenimientos.js"></script>
+<script>
+document.getElementById("btnVolver").onclick = () => window.location.href = "motos.html";
+document.getElementById("btnBuscar").onclick = () => buscarMotoMant();
+
+window.onload = function() {
+  const placa = localStorage.getItem("placaActual");
+  if (placa) {
+    document.getElementById("placaBuscar").value = placa;
+    document.getElementById("placa").value = placa;
+    localStorage.removeItem("placaActual");
+    setTimeout(() => buscarMotoMant(), 300);
+  }
+};
+</script>
+
+</body>
+</html>
